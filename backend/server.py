@@ -3983,11 +3983,6 @@ async def _start_baileys_watchdog():
     _spawn_baileys()
     asyncio.create_task(_baileys_watchdog_loop())
     logger.info("[baileys-watchdog] started")
-          _spawn_baileys()
-        except Exception:
-            logger.exception("[baileys-watchdog] tick error")
-        import asyncio as _a
-        await _a.sleep(15)
 
 @app.on_event("startup")
 async def _start_baileys_watchdog():
